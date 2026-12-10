@@ -12,6 +12,7 @@ function openSettings(){
   Object.entries(PROVIDERS).forEach(([k, P]) => { const o = document.createElement('option'); o.value = k; o.textContent = P.name; sel.appendChild(o); });
   sel.value = draftPid; loadProviderFields(draftPid);
   $('#sLevel').value = settings.level; $('#sTemp').value = settings.temperature; $('#sTempV').textContent = settings.temperature;
+  ttsFillSettings();
   $('#sTestOut').textContent = ''; $('#sTestOut').className = '';
   dlg.showModal();
 }
@@ -31,7 +32,8 @@ $('#sCancel').onclick = () => dlg.close();
 $('#sSave').onclick = () => {
   stashProviderFields();
   settings.providers = draft; settings.active = draftPid; settings.level = $('#sLevel').value; settings.temperature = +$('#sTemp').value;
-  saveSettings(); updateBadge(); dlg.close(); toast('设置已保存');
+  ttsCollectSettings();
+  saveSettings(); updateBadge(); ttsUI(); dlg.close(); toast('设置已保存');
   const w = ws(); const r = w.threads[w.rootId]; if (!r.messages.length) renderMsgs(r);
 };
 $('#sTest').onclick = async () => {

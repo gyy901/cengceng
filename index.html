@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="src/styles/overlays.css">
 <link rel="stylesheet" href="src/styles/responsive.css">
 <link rel="stylesheet" href="src/styles/map.css">
+<link rel="stylesheet" href="src/styles/tts.css">
 <link rel="stylesheet" href="src/styles/toast.css">
 </head>
 <body>
@@ -48,6 +49,7 @@
       <button class="icon-btn" id="sbOpen" title="展开侧栏">☰</button>
       <div id="crumbs"></div>
       <button class="map-btn" id="mapBtn" title="学习地图：思维导图 / 学习笔记 / 导出">🗺<span class="label">学习地图</span></button>
+      <button class="map-btn tts-btn" id="ttsBtn" title="自动朗读回答（点击开关）"><span class="ico">🔈</span><span class="label">自动朗读</span></button>
       <div class="nav-btns">
         <button class="icon-btn" id="navPrev" title="上一层 (Alt+←)">‹</button>
         <button class="icon-btn" id="navNext" title="下一层 (Alt+→)">›</button>
@@ -65,6 +67,7 @@
   <div class="ref-foot">链接来自维基百科、OpenAlex 学术库的实时检索和常用搜索入口，不是 AI 编出来的；点击会在新标签页打开。</div>
 </div>
 <div id="toast"></div>
+<div id="ttsBar"><span class="wave"><i></i><i></i><i></i><i></i></span><span id="ttsBarText">正在朗读</span><button id="ttsStop" title="停止朗读">停止</button></div>
 
 <div id="mapOverlay">
   <div class="map-head">
@@ -119,6 +122,44 @@
         <input id="sTemp" type="range" min="0" max="1.5" step="0.1">
       </label>
     </div>
+    <div class="tts-row">
+      <div class="tts-top"><span>🔈</span><b>自动朗读（TTS）</b>
+        <button type="button" class="btn small" id="sTtsTest" title="用当前的语音服务设置试听一句">试听</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="sTtsAuto"> 回答生成完自动朗读（右上角的开关也能切）</label>
+      <div class="row">
+        <label>语音服务
+          <select id="sTtsEngine">
+            <option value="deepseek">DeepSeek 语音（默认）</option>
+            <option value="browser">浏览器内置语音（免费 / 离线）</option>
+            <option value="custom">自定义（OpenAI 兼容 /audio/speech）</option>
+          </select>
+        </label>
+        <label id="sTtsVoiceWrap">音色
+          <select id="sTtsVoice"></select>
+        </label>
+      </div>
+      <div id="sTtsCustom" style="display:none">
+        <div class="row">
+          <label>接口地址（Base URL）
+            <input id="sTtsBase" spellcheck="false" placeholder="https://api.openai.com/v1">
+          </label>
+          <label>模型
+            <input id="sTtsModel" spellcheck="false" placeholder="tts-1">
+          </label>
+        </div>
+        <div class="row">
+          <label>API Key
+            <input id="sTtsKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-...">
+          </label>
+          <label>音色名
+            <input id="sTtsCustVoice" spellcheck="false" placeholder="alloy">
+          </label>
+        </div>
+      </div>
+      <small id="sTtsHint"></small>
+      <label class="chk"><input type="checkbox" id="sTtsFallback"> 语音服务不可用时，自动改用浏览器语音</label>
+    </div>
     <div class="fs-row" id="fsRow">
       <div class="fs-top"><span>📁</span><b id="fsRowText">本地文件夹</b>
         <button type="button" class="btn small" id="fsPick">选择文件夹</button>
@@ -158,5 +199,6 @@
 <script src="src/js/13-map.js"></script>
 <script src="src/js/14-folder.js"></script>
 <script src="src/js/15-main.js"></script>
+<script src="src/js/16-tts.js"></script>
 </body>
 </html>

@@ -5,7 +5,8 @@
 const LS_DATA = 'cengceng.data.v1', LS_META = 'cengceng.meta.v2', LS_SET = 'cengceng.settings.v1';
 function readLS(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }
 let store = Object.assign({currentId:null, sidebarCollapsed:false, deletedIds:[]}, readLS(LS_META) || {}, {workspaces:[]});
-let settings = Object.assign({active:'deepseek', providers:{}, level:'normal', temperature:0.7}, readLS(LS_SET) || {});
+let settings = Object.assign({active:'deepseek', providers:{}, level:'normal', temperature:0.7, autoRead:false, tts:{}}, readLS(LS_SET) || {});
+settings.tts = Object.assign({engine:'deepseek', voice:'stella', browserVoice:'', base:'', key:'', model:'', customVoice:'', fallback:true}, settings.tts || {});
 let saveTimer, useLS = false;
 const idbStamp = new Map();                      // workspace id -> updatedAt already in IndexedDB
 let _db;

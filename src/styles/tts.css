@@ -1,0 +1,59 @@
+/* 层层 · 自动朗读（TTS）：顶栏开关、朗读浮条、消息按钮、设置项 */
+/* ---------- 顶栏开关 ---------- */
+.tts-btn{position:relative}
+.tts-btn .ico{display:inline-block;font-size:14px;line-height:1;transition:transform .2s var(--ease)}
+.tts-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tts-btn.on:hover{background:var(--accent-2);border-color:var(--accent-2);color:#fff}
+.tts-btn.speaking .ico{animation:ttsPulse 1.2s ease-in-out infinite}
+@keyframes ttsPulse{0%,100%{transform:scale(1)}45%{transform:scale(1.22)}}
+
+/* ---------- 朗读中浮条（浮在输入框上方，不挡打字和朗读中的文字） ---------- */
+#ttsBar{position:fixed;right:24px;bottom:calc(100px + env(safe-area-inset-bottom));z-index:400;display:flex;align-items:center;gap:10px;
+  padding:7px 8px 7px 14px;border-radius:99px;background:rgba(30,34,38,.94);color:#fff;font-size:13px;
+  box-shadow:0 12px 30px -10px rgba(0,0,0,.5);opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .25s ease,transform .3s var(--ease)}
+#ttsBar.show{opacity:1;pointer-events:auto;transform:none}
+#ttsBar .wave{display:inline-flex;align-items:flex-end;gap:2.5px;height:14px}
+#ttsBar .wave i{width:2.5px;border-radius:2px;background:#8fd3c0;animation:ttsWave .95s ease-in-out infinite}
+#ttsBar .wave i:nth-child(1){height:5px;animation-delay:0s}
+#ttsBar .wave i:nth-child(2){height:12px;animation-delay:.12s}
+#ttsBar .wave i:nth-child(3){height:8px;animation-delay:.24s}
+#ttsBar .wave i:nth-child(4){height:14px;animation-delay:.36s}
+@keyframes ttsWave{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+#ttsBarText{white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+#ttsBar button{flex:none;padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;font-size:12.5px;font-weight:600}
+#ttsBar button:hover{background:rgba(255,255,255,.3)}
+
+/* ---------- 每条回答下面的朗读按钮 ---------- */
+.msg-tools{display:flex;gap:6px;margin-top:-4px}
+.msg-tts{font-size:12px;color:var(--faint);padding:2px 8px;border-radius:7px;opacity:0;transition:opacity .2s,background .2s,color .2s}
+.msg:hover .msg-tts,.msg-tts.playing{opacity:1}
+.msg-tts:hover{background:rgba(0,0,0,.05);color:var(--accent)}
+.msg-tts.playing{color:var(--accent);background:var(--accent-soft)}
+
+/* ---------- 设置页 ---------- */
+.tts-row{display:block;margin:2px 0 10px;padding:10px 12px;background:#f7f5f0;border:1px solid var(--line);border-radius:10px}
+.tts-row .tts-top{display:flex;align-items:center;gap:6px;margin-bottom:8px;font-size:13px}
+.tts-row .tts-top b{flex:1;min-width:0;color:var(--ink)}
+.tts-row .tts-top small{display:inline;margin:0;flex:none}
+.tts-row label{margin-bottom:8px}
+.tts-row .row>label{margin-bottom:8px}
+.tts-row #sTtsCustom{padding-top:2px}
+.tts-row .btn.small{white-space:nowrap;flex:none}
+.tts-row .chk{display:flex;align-items:center;gap:7px;margin:0 0 10px;font-size:12.5px;color:var(--muted);cursor:pointer}
+.tts-row .chk:last-child{margin:8px 0 0}
+.tts-row .chk input{width:auto;margin:0;accent-color:var(--accent)}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:1080px){
+  .tts-btn .label{display:none}
+}
+@media (max-width:700px){
+  .tts-btn{padding:0 9px}
+  #ttsBar{right:12px;bottom:calc(82px + env(safe-area-inset-bottom));font-size:12.5px;padding:6px 7px 6px 12px}
+  #ttsBarText{max-width:40vw}
+  .msg-tts{opacity:.7}
+}
+@media (hover:none){
+  .msg-tts{opacity:.65}
+}

@@ -5,6 +5,7 @@ function send(tid, override){
   if (!t || running.has(tid)) return;
   const card = cardCache.get(tid), ta = card.querySelector('textarea');
   const text = (override ?? ta.value).trim(); if (!text) return;
+  ttsStop(true);                                          // 新问题打断正在朗读的回答
   ta.value = ''; autosize(ta);
   t.messages.push({id:uid(), role:'user', content:text, marks:[]});
   if (!t.parentId && w.title === '新的学习'){ w.title = text.replace(/\s+/g, ' ').slice(0, 30); renderCrumbs(); fillPanel(panels[0], 0, [w.rootId]); }
@@ -35,6 +36,7 @@ async function runAssistant(t){
   }
   msg.streaming = false; running.delete(t.id);
   if (store.currentId === wsId){ rerenderMsg(t, msg); updateComposer(t); }
+  if (settings.autoRead && !msg.error && msg.content && store.currentId === wsId) ttsAutoRead(msg.content);
   const ww = store.workspaces.find(x => x.id === wsId); if (ww) ww.updatedAt = Date.now();
   save(); renderWsList();
 }

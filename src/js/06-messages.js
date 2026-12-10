@@ -45,6 +45,11 @@ function msgEl(t, m){
   }
   const md = document.createElement('div'); md.className = 'md'; md.dataset.tid = t.id; md.dataset.mid = m.id;
   d.appendChild(md);
+  if (m.role === 'assistant'){
+    const tools = document.createElement('div'); tools.className = 'msg-tools';
+    tools.innerHTML = `<button type="button" class="msg-tts" data-tid="${t.id}" data-mid="${m.id}" title="朗读这条回答">🔈 朗读</button>`;
+    d.appendChild(tools);
+  }
   fillMsg(d, m);
   return d;
 }
@@ -56,6 +61,8 @@ function fillMsg(d, m){
     const th = d.querySelector('.think');
     if (m.reasoning){ th.style.display = ''; th.querySelector('.think-body').textContent = m.reasoning; if (m.streaming && !m.content) th.open = true; }
     else th.style.display = 'none';
+    const tools = d.querySelector('.msg-tools');
+    if (tools) tools.style.display = (m.streaming || m.error || !m.content) ? 'none' : '';
   }
   if (!m.streaming) applyMarks(md, m.marks);
   d.classList.toggle('error', !!m.error);
