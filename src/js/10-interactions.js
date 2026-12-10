@@ -30,6 +30,7 @@ stage.addEventListener('contextmenu', e => {
   const short = c.term.length > 14 ? c.term.slice(0, 14) + '…' : c.term;
   pendingSel = {term:c.term, rawTerm:c.rawTerm || c.term, context:c.context || '', existing:c.id};
   selBtn.innerHTML = `↪ 查看「${esc(short)}」的解析`;
+  selPopMode(pendingSel, false);
   const r = mk.getBoundingClientRect(); let top = r.top - 44, below = false;
   if (top < 60){ top = r.bottom + 10; below = true; }
   placeSelPop(r, top, below);

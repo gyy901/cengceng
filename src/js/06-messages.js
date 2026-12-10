@@ -64,7 +64,7 @@ function fillMsg(d, m){
     const tools = d.querySelector('.msg-tools');
     if (tools) tools.style.display = (m.streaming || m.error || !m.content) ? 'none' : '';
   }
-  if (!m.streaming) applyMarks(md, m.marks);
+  if (!m.streaming){ applyMarks(md, m.marks); applyNotes(md, m.notes); }
   d.classList.toggle('error', !!m.error);
 }
 function rerenderMsg(t, m){

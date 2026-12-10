@@ -11,7 +11,7 @@ document.addEventListener('selectionchange', () => {
   selTimer = setTimeout(() => {
     const info = getSelInfo();
     if (!info){ if (!refPop.classList.contains('show')) hidePop(); return; }
-    if (info.term.length > 60) return;
+    if (info.term.length > NOTE_MAX) return;
     showPop(info);
   }, 350);
 });
@@ -41,9 +41,17 @@ function showPop(info){
   const short = info.term.length > 14 ? info.term.slice(0, 14) + '…' : info.term;
   selBtn.innerHTML = ex ? `↪ 查看「${esc(short)}」的解析` : `🔍 解析「${esc(short)}」`;
   pendingSel.existing = ex?.childId;
+  pendingSel.noteHit = !!(m && !m.streaming && noteOverlap(m, info.start, info.rawTerm.length));
+  selPopMode(pendingSel, info.term.length > 60);
   const r = info.rect; let top = r.top - 44, below = false;
   if (top < 60 || lastPointer === 'touch'){ top = r.bottom + (lastPointer === 'touch' ? 14 : 10); below = true; }
   placeSelPop(r, top, below);
+}
+/* 选得太长（>60 字）时只留「笔记」；不是从文章里选出来的（比如右击高亮词）时不显示「笔记」 */
+function selPopMode(info, long){
+  selPop.classList.toggle('note-only', !!long);
+  selPop.classList.toggle('no-note', !info.mid);
+  $('#noteBtn').textContent = info.noteHit ? '✏️ 编辑笔记' : '📝 笔记';
 }
 function placeSelPop(r, top, below){
   selPop.style.top = top + 'px';
@@ -61,13 +69,14 @@ document.addEventListener('mouseup', e => {
   setTimeout(() => {
     const info = getSelInfo();
     if (!info) return hidePop();
-    if (info.term.length > 60){ hidePop(); toast('选得有点长了，挑一个词或短语试试'); return; }
+    if (info.term.length > NOTE_MAX){ hidePop(); toast('选得太长了，挑一小段（600 字以内）来记笔记'); return; }
     showPop(info);
   }, 10);
 });
 document.addEventListener('mousedown', e => { if (!(e.target instanceof Element && e.target.closest('#selPop,#refPop'))) hidePop(); });
 selPop.addEventListener('mousedown', e => e.preventDefault());
 $('#refBtn').addEventListener('click', () => { if (pendingSel) openRefs(pendingSel); });
+$('#noteBtn').addEventListener('click', () => { const info = pendingSel; if (info && info.mid) noteFromSel(info); });
 $('#refClose').addEventListener('click', hidePop);
 selBtn.addEventListener('click', () => {
   const info = pendingSel; if (!info) return;

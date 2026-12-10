@@ -1,0 +1,54 @@
+/* 层层 · 用户笔记：原文高亮、笔记弹窗、我的笔记列表 */
+/* ---------- 选单里的「笔记」按钮 ---------- */
+#selPop #noteBtn{border-left:1px solid rgba(255,255,255,.18);border-radius:0 9px 9px 0}
+#selPop.note-only #selBtn,#selPop.note-only #refBtn,#selPop.no-note #noteBtn{display:none}
+#selPop.note-only #noteBtn{border-left:none;border-radius:9px}
+
+/* ---------- 原文里的笔记高亮 ---------- */
+mark.note{color:inherit;background:var(--hl);border-bottom:1.5px solid #d8a520;border-radius:2px;padding:0 1px;cursor:pointer;
+  transition:background .2s,box-shadow .2s}
+mark.note:hover{background:#ffd45e}
+mark.term mark.note{border-bottom-color:#d8a520}
+.panel:not(.focused) mark.note{cursor:inherit}
+mark.note.flash{animation:noteFlash 1.4s var(--ease)}
+@keyframes noteFlash{0%,40%{box-shadow:0 0 0 4px rgba(216,165,32,.45)}100%{box-shadow:0 0 0 0 rgba(216,165,32,0)}}
+
+/* ---------- 笔记弹窗 ---------- */
+.note-dlg{padding:20px 22px 18px}
+.note-dlg h2{margin:0 0 12px;font-size:17px}
+#noteQuote{margin:0 0 12px;padding:8px 12px;border-left:3px solid var(--hl);background:#fbf7ea;border-radius:0 9px 9px 0;
+  font-size:13px;line-height:1.7;color:var(--muted);max-height:132px;overflow-y:auto;white-space:pre-wrap;word-break:break-word}
+#noteText{display:block;width:100%;min-height:132px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
+  font:inherit;font-size:14px;line-height:1.7;color:var(--ink);background:#fff;resize:vertical}
+#noteText:focus{outline:none;border-color:var(--accent-2)}
+#noteMeta{margin-top:6px;font-size:12px;color:var(--faint);line-height:1.6;min-height:1.2em}
+.note-dlg .dlg-actions{margin-top:12px;align-items:center}
+.note-dlg .btn.danger{margin-right:auto}
+
+/* ---------- 我的笔记（学习地图里的第三个页签） ---------- */
+.mynotes-view{position:absolute;inset:0;overflow-y:auto;display:none;padding:28px 16px 60px}
+.map-body.mynotes .mynotes-view{display:block}
+.map-body.mynotes .map-view,.map-body.mynotes .map-zoom,.map-body.mynotes .notes-view{display:none}
+.mynotes-wrap{max-width:780px;margin:0 auto}
+.mynotes-head{font-size:13px;color:var(--faint);margin:0 0 12px;padding-left:2px}
+.mynotes-empty{max-width:520px;margin:64px auto;text-align:center;color:var(--muted);font-size:14px;line-height:1.9}
+.mynote{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.mynote-path{display:flex;align-items:baseline;gap:12px;justify-content:space-between;font-size:12px;color:var(--faint)}
+.mynote-path>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mynote-time{flex:none}
+.mynote blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--hl);background:#fbf7ea;border-radius:0 8px 8px 0;
+  font-size:13px;line-height:1.7;color:var(--muted);white-space:pre-wrap;word-break:break-word}
+.mynote-text{font-size:14.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.mynote-actions{display:flex;gap:8px;margin-top:10px}
+
+/* 学习笔记导出里的「我的笔记」段落 */
+.notes-mynote{margin:14px 0 0;padding:2px 0 2px 14px;border-left:3px solid var(--hl)}
+.notes-mynote .notes-src{border-left:none;padding:4px 10px;background:#fbf7ea;border-radius:0 8px 8px 0;margin:6px 0 8px;white-space:pre-wrap}
+.notes-mynote .mynote-text{font-size:14px}
+
+@media (max-width:700px){
+  .mynotes-view{padding:14px 10px 40px}
+  .mynote{padding:12px 14px}
+  .note-dlg{padding:18px 16px 14px}
+  #noteText{min-height:110px}
+}

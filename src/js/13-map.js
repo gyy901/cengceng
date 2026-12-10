@@ -135,6 +135,13 @@ function notesHtml(w){
     </section>`;
   };
   if (tree.children.length) h += `<div class="notes-part">概念解析</div>` + tree.children.map(c => sec(c, [])).join('');
+  const mine = allNotes(w);
+  if (mine.length) h += `<div class="notes-part">我的笔记</div>` + mine.map(({n, path}) => `
+      <div class="notes-mynote">
+        <div class="notes-path">${notePath(path)} · ${fmtNoteTime(n.createdAt)}</div>
+        <div class="notes-src">${esc(n.quote)}</div>
+        <div class="mynote-text">${esc(n.text).replace(/\n/g, '<br>')}</div>
+      </div>`).join('');
   return h + '</div>';
 }
 function notesMarkdown(w){
@@ -150,6 +157,13 @@ function notesMarkdown(w){
     walk(c, [...path, c.title]);
   });
   walk(tree, []);
+  const mine = allNotes(w);
+  if (mine.length){
+    md += `## 我的笔记\n\n`;
+    mine.forEach(({n, path}) => {
+      md += `> ${n.quote.replace(/\s*\n\s*/g, ' ')}\n\n${n.text}\n\n*${path.length ? '主线 › ' + path.join(' › ') : '主线'} · ${fmtNoteTime(n.createdAt)}*\n\n`;
+    });
+  }
   return md.replace(/\n{3,}/g, '\n\n');
 }
 
@@ -160,6 +174,7 @@ function openMap(){
   $('#mapTitle').textContent = '🗺 ' + w.title;
   mapView.innerHTML = mapSvg(w);
   notesView.innerHTML = notesHtml(w);
+  $('#myNotesView').innerHTML = myNotesHtml(w);
   mapOverlay.classList.add('show');
   requestAnimationFrame(fitZoom);
 }
@@ -167,6 +182,7 @@ function closeMap(){ mapOverlay.classList.remove('show'); }
 function setMapTab(tab){
   mapOverlay.querySelectorAll('.map-tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   $('#mapBody').classList.toggle('notes', tab === 'notes');
+  $('#mapBody').classList.toggle('mynotes', tab === 'mynotes');
 }
 function download(name, blob){
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;

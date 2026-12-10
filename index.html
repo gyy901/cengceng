@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="src/styles/responsive.css">
 <link rel="stylesheet" href="src/styles/map.css">
 <link rel="stylesheet" href="src/styles/tts.css">
+<link rel="stylesheet" href="src/styles/notes.css">
 <link rel="stylesheet" href="src/styles/toast.css">
 </head>
 <body>
@@ -54,13 +55,13 @@
         <button class="icon-btn" id="navPrev" title="上一层 (Alt+←)">‹</button>
         <button class="icon-btn" id="navNext" title="下一层 (Alt+→)">›</button>
       </div>
-      <span class="hint">选中文字 → 解析 / 找资料 · 右击高亮词直接找资料</span>
+      <span class="hint">选中文字 → 解析 / 找资料 / 笔记 · 右击高亮词直接找资料</span>
     </header>
     <div id="stage"></div>
   </main>
 </div>
 
-<div id="selPop"><button type="button" id="selBtn"></button><button type="button" id="refBtn">📚 找资料</button></div>
+<div id="selPop"><button type="button" id="selBtn"></button><button type="button" id="refBtn">📚 找资料</button><button type="button" id="noteBtn">📝 笔记</button></div>
 <div id="refPop">
   <div class="ref-head"><b id="refTitle"></b><button class="icon-btn" id="refClose" title="关闭 (Esc)">×</button></div>
   <div class="ref-body" id="refBody"></div>
@@ -72,7 +73,7 @@
 <div id="mapOverlay">
   <div class="map-head">
     <h2 id="mapTitle"></h2>
-    <div class="map-tabs"><button data-tab="map" class="on">思维导图</button><button data-tab="notes">学习笔记</button></div>
+    <div class="map-tabs"><button data-tab="map" class="on">思维导图</button><button data-tab="notes">学习笔记</button><button data-tab="mynotes">我的笔记</button></div>
     <div class="map-actions">
       <button class="btn small" id="exPng" title="把思维导图存成图片">⬇ 导图图片</button>
       <button class="btn small" id="exMd" title="Markdown 笔记：可导入 Obsidian / Notion / XMind">⬇ Markdown</button>
@@ -85,6 +86,7 @@
     <div class="map-view" id="mapView"></div>
     <div class="map-zoom"><button id="zIn" title="放大">＋</button><button id="zOut" title="缩小">－</button><button id="zFit" title="适应屏幕">⤢</button></div>
     <div class="notes-view" id="notesView"></div>
+    <div class="mynotes-view" id="myNotesView"></div>
   </div>
 </div>
 
@@ -182,6 +184,20 @@
   </form>
 </dialog>
 
+<dialog id="noteDlg">
+  <form class="dlg note-dlg" onsubmit="return false">
+    <h2 id="noteDlgTitle">📝 记笔记</h2>
+    <blockquote id="noteQuote"></blockquote>
+    <textarea id="noteText" placeholder="写下你的想法、疑问或总结…（Ctrl / ⌘ + Enter 保存）" spellcheck="false"></textarea>
+    <div id="noteMeta"></div>
+    <div class="dlg-actions">
+      <button type="button" class="btn danger" id="noteDel" style="display:none">删除</button>
+      <button type="button" class="btn" id="noteCancel">取消</button>
+      <button type="button" class="btn primary" id="noteSave">保存</button>
+    </div>
+  </form>
+</dialog>
+
 <!-- 应用逻辑：按依赖顺序加载，保持 file:// 直接打开可用 -->
 <script src="src/js/00-core.js"></script>
 <script src="src/js/01-storage.js"></script>
@@ -200,5 +216,6 @@
 <script src="src/js/14-folder.js"></script>
 <script src="src/js/15-main.js"></script>
 <script src="src/js/16-tts.js"></script>
+<script src="src/js/17-notes.js"></script>
 </body>
 </html>
