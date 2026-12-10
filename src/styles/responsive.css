@@ -1,0 +1,29 @@
+/* 层层 · 窄屏适配 */
+/* ---------- mobile ---------- */
+@media (max-width:700px){
+  body{font-size:15px}
+  #sidebar{position:fixed;left:0;top:0;bottom:0;z-index:60;width:280px;box-shadow:12px 0 40px rgba(0,0,0,.18);padding-top:calc(14px + env(safe-area-inset-top))}
+  #app.sb-collapsed #sidebar{margin-left:-290px;box-shadow:none}
+  #scrim{display:block;position:fixed;inset:0;background:rgba(20,25,22,.32);z-index:55;opacity:1;transition:opacity .3s}
+  #app.sb-collapsed #scrim{opacity:0;pointer-events:none}
+  #topbar{height:48px;padding:0 8px;padding-top:env(safe-area-inset-top);box-sizing:content-box}
+  .hint,.nav-btns{display:none}
+  .crumb{max-width:140px;font-size:12.5px;padding:3px 9px}
+  .panel{top:2px;height:calc(100% - 10px);border-radius:14px}
+  .panel-head{height:42px;padding:0 14px}
+  .card.root .msgs{padding:12px 16px 6px}
+  .card.root .composer{padding:8px 10px calc(10px + env(safe-area-inset-bottom))}
+  .deck .card.child{left:8px;right:8px}
+  .card.child .msgs{padding:4px 14px}
+  .card-src{margin:0 12px 4px 14px}
+  .cbox textarea{font-size:16px}           /* stops iOS zooming into the input */
+  .msg.user .md{max-width:90%}
+  .welcome{margin-top:3vh}
+  .welcome h1{font-size:23px}
+  .welcome .how{gap:6px}
+  .welcome .how div{min-width:0;padding:8px 10px}
+  #refPop{border-radius:16px 16px 12px 12px}
+  #selPop button{padding:8px 12px;font-size:14px}
+  .md table{font-size:.88em}
+}
+

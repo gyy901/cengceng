@@ -1,0 +1,30 @@
+/* 层层 · 左侧工作区列表 */
+/* ---------- sidebar ---------- */
+#sidebar{width:264px;flex:none;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 10px 10px;transition:margin-left .4s var(--ease);z-index:5}
+#app.sb-collapsed #sidebar{margin-left:-264px}
+.sb-head{display:flex;align-items:center;justify-content:space-between;padding:0 6px 12px}
+.logo{font-weight:700;font-size:18px;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.logo .glyph{width:26px;height:26px;border-radius:8px;background:var(--accent);position:relative;overflow:hidden}
+.logo .glyph::before,.logo .glyph::after{content:"";position:absolute;top:5px;bottom:5px;border-radius:3px;background:#fff}
+.logo .glyph::before{left:5px;width:6px;opacity:.55}
+.logo .glyph::after{left:13px;width:8px}
+.icon-btn{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--muted);font-size:16px}
+.icon-btn:hover{background:rgba(0,0,0,.06);color:var(--ink)}
+#newBtn{display:flex;align-items:center;gap:8px;width:100%;padding:9px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-weight:600;margin-bottom:12px}
+#newBtn:hover{border-color:var(--accent);color:var(--accent)}
+.sb-label{font-size:12px;color:var(--faint);padding:4px 10px}
+#wsList{flex:1;overflow-y:auto;margin:0 -4px;padding:0 4px}
+.ws-item{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;cursor:pointer;position:relative}
+.ws-item:hover{background:rgba(0,0,0,.045)}
+.ws-item.on{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ws-item .t{flex:1;min-width:0}
+.ws-item .t1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.ws-item .t2{font-size:12px;color:var(--faint)}
+.ws-item .del{opacity:0;width:24px;height:24px;border-radius:6px;color:var(--faint)}
+.ws-item:hover .del{opacity:1}
+.ws-item .del:hover{background:rgba(181,69,47,.1);color:var(--danger)}
+.sb-foot{border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+#settingsBtn{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:10px;text-align:left}
+#settingsBtn:hover{background:rgba(0,0,0,.05)}
+#modelBadge{display:block;font-size:12px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+

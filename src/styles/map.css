@@ -1,0 +1,75 @@
+/* 层层 · 学习地图、笔记、导出与打印 */
+/* ---------- 学习地图 overlay ---------- */
+.map-btn{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-size:13px;font-weight:600;white-space:nowrap}
+.map-btn:hover{border-color:var(--accent);color:var(--accent)}
+#mapOverlay{position:fixed;inset:0;z-index:500;background:var(--bg);display:none;flex-direction:column}
+#mapOverlay.show{display:flex;animation:refin .25s var(--ease)}
+.map-head{flex:none;display:flex;align-items:center;gap:8px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));border-bottom:1px solid var(--line);flex-wrap:wrap}
+.map-head h2{margin:0 8px 0 0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32vw}
+.map-tabs{display:flex;background:#e7e4dc;border-radius:10px;padding:3px}
+.map-tabs button{padding:4px 14px;border-radius:8px;font-size:13px;color:var(--muted)}
+.map-tabs button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.map-actions{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.map-body{flex:1;min-height:0;position:relative}
+.map-view{position:absolute;inset:0;overflow:auto;cursor:grab;-webkit-overflow-scrolling:touch}
+.map-view.drag{cursor:grabbing;user-select:none}
+.map-view svg{display:block;margin:0 auto}
+.map-view .node{cursor:pointer}
+.map-view .node:hover rect.box{stroke-width:2.5}
+.map-zoom{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:4px;z-index:2}
+.map-zoom button{width:34px;height:34px;border-radius:9px;background:#fff;border:1px solid var(--line);font-size:16px}
+.map-zoom button:hover{border-color:var(--ink)}
+.notes-view{position:absolute;inset:0;overflow-y:auto;display:none;padding:28px 16px 60px}
+.map-body.notes .notes-view{display:block}
+.map-body.notes .map-view,.map-body.notes .map-zoom{display:none}
+.notes-paper{max-width:780px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:40px 48px}
+.notes-paper h1{font-size:26px;margin:0 0 6px}
+.notes-meta{color:var(--faint);font-size:13px;margin-bottom:24px}
+.notes-toc{background:#f7f5f0;border-radius:12px;padding:14px 18px;margin-bottom:28px;font-size:14px}
+.notes-toc b{display:block;margin-bottom:4px}
+.notes-toc ul{margin:0;padding-left:1.3em}
+.notes-toc a{color:var(--accent);text-decoration:none}
+.notes-sec{margin:28px 0 0;padding-top:4px}
+.notes-paper .md{font-size:14.5px}
+.notes-paper .md h1,.notes-paper .md h2,.notes-paper .md h3,.notes-paper .md h4,.notes-paper .md h5{font-size:14.5px;font-weight:700;color:var(--ink);margin:.9em 0 .15em;border:none;padding:0}
+.notes-part{font-size:13px;font-weight:700;color:var(--faint);letter-spacing:2px;margin:36px 0 4px;display:flex;align-items:center;gap:10px}
+.notes-part::after{content:"";flex:1;height:1px;background:var(--line)}
+.nsec{margin:18px 0 0;padding:2px 0 6px 16px;border-left:3px solid var(--c);position:relative}
+.nsec .nsec{margin-top:16px}
+.nsub{margin-left:2px}
+.nsec-head{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.nsec-head h3{margin:0;font-size:18px;line-height:1.4;color:var(--c)}
+.nsec .nsec .nsec-head h3{font-size:16.5px}
+.nsec .nsec .nsec .nsec-head h3{font-size:15.5px}
+.nbadge{flex:none;font-size:11px;font-weight:700;color:#fff;background:var(--c);border-radius:99px;padding:1px 8px;line-height:1.6}
+.nsec>.notes-path{margin:0 0 6px}
+.nsec>.notes-src{margin:4px 0 8px}
+.nbody{padding:2px 0}
+.nsec .notes-q{color:var(--c)}
+.notes-sec>h2,.notes-sec>h3,.notes-sec>h4,.notes-sec>h5,.notes-sec>h6{margin:0 0 4px;color:var(--ink)}
+.notes-sec>h2{font-size:20px;border-bottom:2px solid var(--accent-soft);padding-bottom:6px}
+.notes-path{font-size:12px;color:var(--faint);margin-bottom:8px}
+.notes-q{font-weight:600;margin:14px 0 6px;color:var(--accent)}
+.notes-src{border-left:3px solid var(--line);padding:4px 12px;color:var(--muted);font-size:13px;margin:6px 0 10px}
+.notes-src b{color:var(--ink);background:linear-gradient(transparent 58%,var(--hl) 58%)}
+@media (max-width:700px){
+  .map-head h2{max-width:60vw}
+  .map-actions{margin-left:0;width:100%}
+  .map-btn .label{display:none}
+  .notes-paper{padding:22px 18px;border-radius:12px}
+  .notes-view{padding:12px 8px 40px}
+  .nsec{padding-left:10px}
+  .nsub{margin-left:0}
+  .nsec-head h3{font-size:16.5px}
+}
+@media print{
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+  body.print-notes>*:not(#mapOverlay){display:none!important}
+  body.print-notes #mapOverlay{position:static;display:block!important;background:#fff}
+  body.print-notes .map-head,body.print-notes .map-view,body.print-notes .map-zoom{display:none!important}
+  body.print-notes .map-body,body.print-notes .notes-view{position:static;display:block!important;overflow:visible;padding:0}
+  body.print-notes .notes-paper{border:none;padding:0;max-width:none}
+  .notes-sec{break-inside:auto}
+  .notes-sec>h2,.notes-sec>h3,.notes-sec>h4{break-after:avoid}
+}
+

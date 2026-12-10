@@ -38,6 +38,59 @@
 
 打开后点左下角「设置」，选择模型服务商并填入你自己的 API Key。
 
+## 项目结构
+
+原本所有样式和逻辑都塞在单个 `index.html` 里，现已按职责拆开；功能与交互没有变化。
+
+```
+index.html              页面骨架，只负责引入样式和脚本
+src/styles/             样式表，按 <link> 顺序加载（顺序即层叠顺序）
+  base.css              变量、重置、页面骨架
+  sidebar.css           左侧工作区列表
+  workspace.css         顶栏、舞台、横向层面板
+  cards.css             卡片、消息、输入区、欢迎页
+  overlays.css          选词气泡、设置弹窗、纵向卡片堆、资料面板
+  responsive.css        窄屏适配
+  map.css               学习地图、学习笔记、导出与打印
+  toast.css             轻提示
+src/js/                 逻辑脚本，按依赖顺序加载
+  00-core.js            常量与工具函数
+  01-storage.js         IndexedDB / localStorage 持久化
+  02-model.js           工作区与概念树数据结构
+  03-markdown.js        Markdown / LaTeX 渲染与高亮标记
+  04-stage.js           横向层舞台与面板布局
+  05-cards.js           卡片创建与删除
+  06-messages.js        消息分页渲染与流式更新
+  07-chat.js            发送消息、提示词、流式接口、演示模式
+  08-selection.js       选词解析气泡
+  09-references.js      找资料（百科 / OpenAlex / 搜索入口）
+  10-interactions.js    解析跳转与滚轮、触摸、键盘导航
+  11-sidebar.js         工作区列表与侧栏
+  12-settings.js        设置、连接测试、数据导入导出
+  13-map.js             学习地图与导出
+  14-folder.js          本地文件夹存储
+  15-main.js           提示、尺寸监听与启动流程
+scripts/                零依赖开发脚本
+lib/                    本地第三方库
+docs/                   演示动图
+学习记录/                供本地文件夹存储功能选择的示例目录
+```
+
+脚本使用普通 `<script>` 按序加载而非 ES Module，是为了保留「双击 `index.html` 直接打开」的用法；不需要打包，也不需要安装依赖。
+
+## 本地开发
+
+需要 Node.js 18+（仅用于静态服务器和语法检查，不安装任何依赖）：
+
+```bash
+npm run dev      # 启动 http://localhost:5173
+npm run check    # 检查 src/js 下所有脚本的语法
+```
+
+也可以用任意静态服务器（例如 `python3 -m http.server`）在项目根目录启动；或者直接双击 `index.html`。
+
+修改样式时保持 `src/styles/` 下的文件顺序不变；新增脚本时按依赖顺序加入 `index.html` 底部的脚本列表。
+
 ## 隐私
 
 - 这是一个纯前端网页，没有后端服务器
@@ -57,6 +110,7 @@
 ## 常见问题
 
 **提示「网络请求失败」？** 少数服务商不允许浏览器直接调用接口（跨域限制）。可以换一家服务商，或者在设置里把「接口地址」改成你自己的代理地址。
+
 
 ## 第三方库
 

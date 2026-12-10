@@ -1,0 +1,11 @@
+{
+  "name": "cengceng",
+  "version": "1.0.0",
+  "private": true,
+  "description": "层层 · 学习助理：零依赖的纯前端学习工具",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}

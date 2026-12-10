@@ -1,0 +1,13 @@
+/* 层层 · 基础变量、重置与页面骨架 */
+:root{
+  --bg:#f2f0eb; --side:#e9e6df; --panel:#fffdf9; --ink:#1e2226; --muted:#6c7077; --faint:#9a9da3;
+  --line:#e3dfd6; --accent:#2d6a5a; --accent-2:#3f8a76; --accent-soft:#e2eee9; --hl:#ffe08a; --danger:#b5452f;
+  --ease:cubic-bezier(.22,.9,.25,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.75;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+#app{display:flex;height:100vh;height:100dvh}
+#scrim{display:none}
+
