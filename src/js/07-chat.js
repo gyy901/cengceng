@@ -8,7 +8,7 @@ function send(tid, override){
   ttsStop(true);                                          // 新问题打断正在朗读的回答
   ta.value = ''; autosize(ta);
   t.messages.push({id:uid(), role:'user', content:text, marks:[]});
-  if (!t.parentId && w.title === '新的学习'){ w.title = text.replace(/\s+/g, ' ').slice(0, 30); renderCrumbs(); fillPanel(panels[0], 0, [w.rootId]); }
+  if (!t.parentId && w.title === '新的学习' && !w.titleLocked){ w.title = text.replace(/\s+/g, ' ').slice(0, 30); renderCrumbs(); fillPanel(panels[0], 0, [w.rootId]); }
   if (t.parentId){ const was = curLayers.actives.includes(tid); makeActive(w, t); if (!was) renderStage(); }
   w.updatedAt = Date.now();
   runAssistant(t);

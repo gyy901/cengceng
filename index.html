@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="src/styles/map.css">
 <link rel="stylesheet" href="src/styles/tts.css">
 <link rel="stylesheet" href="src/styles/notes.css">
+<link rel="stylesheet" href="src/styles/rename.css">
 <link rel="stylesheet" href="src/styles/toast.css">
 </head>
 <body>
@@ -62,6 +63,7 @@
 </div>
 
 <div id="selPop"><button type="button" id="selBtn"></button><button type="button" id="refBtn">📚 找资料</button><button type="button" id="noteBtn">📝 笔记</button></div>
+<div id="ctxMenu"><button type="button" id="ctxRename">✏️ 重命名</button></div>
 <div id="refPop">
   <div class="ref-head"><b id="refTitle"></b><button class="icon-btn" id="refClose" title="关闭 (Esc)">×</button></div>
   <div class="ref-body" id="refBody"></div>
@@ -198,6 +200,20 @@
   </form>
 </dialog>
 
+<dialog id="renameDlg">
+  <form class="dlg rename-dlg" id="renameForm" onsubmit="return false">
+    <h2 id="renameDlgTitle">✏️ 重命名</h2>
+    <div id="renameOld"></div>
+    <input id="renameInput" maxlength="80" spellcheck="false" autocomplete="off">
+    <small>也可以直接按 Enter 保存，Esc 取消。</small>
+    <div class="dlg-actions">
+      <span style="flex:1"></span>
+      <button type="button" class="btn" id="renameCancel">取消</button>
+      <button type="button" class="btn primary" id="renameSave">保存</button>
+    </div>
+  </form>
+</dialog>
+
 <!-- 应用逻辑：按依赖顺序加载，保持 file:// 直接打开可用 -->
 <script src="src/js/00-core.js"></script>
 <script src="src/js/01-storage.js"></script>
@@ -217,5 +233,6 @@
 <script src="src/js/15-main.js"></script>
 <script src="src/js/16-tts.js"></script>
 <script src="src/js/17-notes.js"></script>
+<script src="src/js/18-rename.js"></script>
 </body>
 </html>

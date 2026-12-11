@@ -172,6 +172,7 @@ function openMap(){
   if (!w.threads[w.rootId].messages.length){ toast('先在主线里问一个问题吧'); return; }
   hidePop();
   $('#mapTitle').textContent = '🗺 ' + w.title;
+  $('#mapTitle').title = '双击或右键重命名';
   mapView.innerHTML = mapSvg(w);
   notesView.innerHTML = notesHtml(w);
   $('#myNotesView').innerHTML = myNotesHtml(w);

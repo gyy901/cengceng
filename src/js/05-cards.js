@@ -10,6 +10,7 @@ function cardEl(t){
        <div class="composer"><div class="cbox"><textarea rows="1" placeholder="${isChild ? '对这个概念继续追问…' : '想弄懂什么？比如：量子力学是什么？'}"></textarea><button class="send">发送</button></div></div></div>`;
   if (isChild){
     el.querySelector('.card-term').textContent = t.term;
+    el.querySelector('.card-term').title = '双击或右键重命名';
     el.querySelector('.card-src').innerHTML = srcHtml(t);
     el.querySelector('.card-del').addEventListener('click', e => { e.stopPropagation(); askDelete(t.id); });
   }

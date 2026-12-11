@@ -15,6 +15,8 @@ function renderWsList(){
     const n = Object.keys(w.threads).length - 1;
     const it = document.createElement('div');
     it.className = 'ws-item' + (w.id === store.currentId ? ' on' : '');
+    it.dataset.id = w.id;
+    it.title = '双击或右键重命名';
     it.innerHTML = `<div class="t"><div class="t1"></div><div class="t2">${fmtTime(w.updatedAt)}${n ? ` · ${n} 个解析` : ''}</div></div><button class="del" title="删除">×</button>`;
     it.querySelector('.t1').textContent = w.title;
     it.onclick = () => switchWs(w.id);

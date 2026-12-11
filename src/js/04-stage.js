@@ -51,11 +51,12 @@ function makePanel(i){
 function fillPanel(p, i, ids){
   const w = ws();
   const tag = p.querySelector('.layer-tag'), title = p.querySelector('.panel-title');
-  if (i === 0){ tag.textContent = '主线'; title.textContent = w.title; }
+  if (i === 0){ tag.textContent = '主线'; title.textContent = w.title; title.title = '双击或右键重命名学习主题'; }
   else {
     const parent = w.threads[w.threads[ids[0]].parentId];
     tag.textContent = `第 ${i} 层`;
     title.textContent = parent.parentId ? `「${parent.term}」里的概念` : '主线里的概念';
+    title.title = '双击或右键重命名这个概念主题';
   }
   const body = p.querySelector('.panel-body');
   const want = ids.map(id => cardEl(w.threads[id]));
@@ -163,7 +164,7 @@ function renderCrumbs(){
     const b = document.createElement('button');
     b.className = 'crumb' + (i === w.focus ? ' on' : '');
     b.textContent = i === 0 ? (w.title || '主线') : w.threads[id].term;
-    b.title = b.textContent;
+    b.title = b.textContent + ' · 双击或右键重命名';
     b.onclick = () => setFocus(i);
     crumbs.appendChild(b);
   });

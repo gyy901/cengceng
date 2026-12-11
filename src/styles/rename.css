@@ -1,0 +1,26 @@
+/* 层层 · 主题重命名：右键菜单与改名弹窗 */
+#ctxMenu{position:fixed;z-index:1500;display:none;min-width:196px;padding:5px;background:#fff;border:1px solid var(--line);
+  border-radius:11px;box-shadow:0 18px 44px -14px rgba(20,30,25,.4),0 2px 8px rgba(0,0,0,.06)}
+#ctxMenu.show{display:block;animation:ctxIn .14s var(--ease)}
+@keyframes ctxIn{from{opacity:0;transform:translateY(-4px) scale(.98)}}
+#ctxMenu button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:7px;font-size:13px;white-space:nowrap}
+#ctxMenu button:hover{background:var(--accent-soft);color:var(--accent)}
+
+.rename-dlg{padding:20px 22px 18px}
+.rename-dlg h2{margin:0 0 10px;font-size:17px}
+.rename-dlg #renameOld{margin:0 0 12px;padding:6px 10px;border-radius:8px;background:#f7f5f0;color:var(--muted);
+  font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rename-dlg input{display:block;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;
+  font:inherit;font-size:14px;color:var(--ink);background:#fff}
+.rename-dlg input:focus{outline:none;border-color:var(--accent-2);box-shadow:0 0 0 3px var(--accent-soft)}
+.rename-dlg small{display:block;margin-top:6px;font-size:12px;color:var(--faint)}
+.rename-dlg .dlg-actions{margin-top:16px}
+
+/* 可改名位置的轻微提示：鼠标停上去不必猜能不能双击 */
+.ws-item .t1,.panel-title,.card-term,#mapTitle{user-select:none}
+#mapTitle{cursor:pointer}
+
+@media (max-width:700px){
+  .rename-dlg{padding:18px 16px 14px}
+  #ctxMenu{min-width:184px}
+}
